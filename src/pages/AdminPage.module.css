@@ -1,0 +1,126 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0a0f1e;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Subtle background pattern */
+.page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(26, 42, 74, 0.3) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ── Top bar ── */
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 40px;
+  flex-shrink: 0;
+}
+
+.topBarLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.topBarTitle {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--gold);
+  white-space: nowrap;
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+/* ── Feed ── */
+.feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.msg {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  line-height: 1.4;
+  padding: 10px 20px;
+  border-left: 3px solid rgba(212, 175, 55, 0.3);
+  background: rgba(212, 175, 55, 0.03);
+  border-radius: 0 6px 6px 0;
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  word-break: break-word;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.username {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.colon {
+  color: rgba(212, 175, 55, 0.5);
+  font-weight: 300;
+}
+
+.text {
+  color: #f0ead0;
+  font-weight: 300;
+}
+
+/* ── Bottom bar ── */
+.bottomBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 40px;
+  flex-shrink: 0;
+}
+
+.bottomBarLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 10px #ef4444;
+  animation: pulse 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.bottomBarLabel {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--gold);
+  white-space: nowrap;
+}
